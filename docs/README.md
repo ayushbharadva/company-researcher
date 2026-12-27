@@ -35,7 +35,7 @@ Notes in simple words. They explain what each part does, why we built it this wa
 - [x] Step 8: Safety
 - [x] Step 9: UI
 
-All steps are built. Still open: a complete real run in the page, and the tests with `gpt-oss-120b` (see [note 10](10-safety.md)).
+All steps are built, and a complete real run in the page worked. Still open: the trick pages with `gpt-oss-120b` (see [note 10](10-safety.md)).
 
 The full plan is in [PLAN.md](../PLAN.md).
 

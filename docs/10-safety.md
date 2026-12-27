@@ -112,7 +112,7 @@ Before: 60 lines of error text. Now:
 - **The fence is not a wall.** Four tests are few, and new tricks appear. What really protects us: the tools can only search and read. They cannot send, buy or delete anything. Think again before you add such a tool.
 - **A real link is not proof.** We don't check that the page says the same as the answer.
 - **A very long chat** can still get too big, because questions and answers stay. Then you get a clear message to start a new chat.
-- **Not tested yet:** the full research flow with the fence, and all of this with `gpt-oss-120b`. The free requests of both models were used up.
+- The full research flow works with the fence, also with `gpt-oss-120b`. **Not tested yet:** the trick pages with `gpt-oss-120b`.
 
 ## Good to read
 

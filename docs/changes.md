@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 28 Dec 2026: README and a complete real run
+- Added `README.md` with a screenshot. **Why:** the repository is public, and visitors saw files without an explanation.
+- The full flow and one chat question worked in the page with `gpt-oss-120b`. See [note 11](11-ui-and-streaming.md).
+- **Still open:** the trick pages with `gpt-oss-120b`.
+
 ## 27 Dec 2026: step 9, the page with live steps
 - Added `app/api.py` (FastAPI), `web/` (Next.js) and a free pretend server, `lessons/step9_pretend_server.py`. See [note 11](11-ui-and-streaming.md).
 - New packages: `fastapi` and `uvicorn`, and for the page `next`, `react`, `react-markdown` and `remark-gfm`.

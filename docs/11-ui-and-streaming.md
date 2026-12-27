@@ -85,7 +85,20 @@ In the browser, `web/lib/api.ts` reads the lines. A piece can stop in the middle
 
 **Tested:** everything above with the pretend server, on a wide screen and on a phone size, in light and dark. The real API ran until the daily limit stopped it: 1 search, then the clear message.
 
-**Not tested yet:** a complete real run in the page.
+### A complete real run
+
+"Zerodha, AI Engineer", with `gpt-oss-120b`:
+
+```
+Searching  Zerodha company what they do
+Searching  Zerodha technology stack
+Searching  Zerodha recent news 2026
+Reading    https://zerodha.com/about
+...
+Done in 9 steps, with 6 searches and pages
+```
+
+It took about a minute. The brief had 15 facts, each with a link. We looked up eleven details in the saved pages, for example "over 1.8 crore clients", "ScyllaDB" and "Fourth Cross". All eleven were there.
 
 ## Good to read
 

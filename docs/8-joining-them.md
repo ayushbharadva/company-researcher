@@ -69,7 +69,7 @@ One question for the role "AI Engineer" was: "How have you worked with streaming
 
 - `gpt-oss-120b` (our model): the chain, on findings the agent had made in step 5. Both rows above.
 - `gpt-oss-20b`: the full flow in one go, for Zerodha. It took 32 seconds, and every fact had a real link.
-- **Not tested yet:** the full flow in one go with `gpt-oss-120b`. The 100 requests for the day were used up in the middle of the run.
+- `gpt-oss-120b`: the full flow in one go, in the page, for Zerodha. It took about a minute, with 6 searches and pages. See [note 11](11-ui-and-streaming.md).
 
 With a pretend agent we also tested a brief with one invented link and one missing link. Both facts were removed.
 

@@ -72,7 +72,7 @@ Everything is sent again with each question:
 
 A page can add about 2,000 more. Groq allows 8,000 a minute, so a long chat gets slow, and at some point it fails. Since step 8, old search results are left out. See [note 10](10-safety.md).
 
-**Not tested yet:** this chat with our main model, `gpt-oss-120b`. Its requests for the day were used up.
+With our main model, `gpt-oss-120b`, we asked one question in the page: "Who are their competitors?" It searched the web and gave a list with links.
 
 ## Good to read
 

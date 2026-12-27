@@ -72,7 +72,3 @@ One company takes about a minute and up to about 11 of the 100 free Groq request
 | `app/safety.py` | Source checks, protection against tricks, clear errors |
 | `app/api.py`, `web/` | The API with live steps, and the page |
 | `lessons/` | One small script per step, to run and play with |
-
-## Why not LangGraph?
-
-There are no loops of our own and no long waits here, and starting again is cheap. When the code must control loops, wait for a person or survive a restart, LangGraph is the better choice. That is my second project: [interview-coach](https://github.com/ayushbharadva/interview-coach).

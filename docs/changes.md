@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 28 Dec 2026: shorter README
+- Removed the section "Why not LangGraph?" from `README.md`, because Ayush asked for it. The comparison is still in [note 2](2-langchain-and-langgraph.md).
+
 ## 28 Dec 2026: README and a complete real run
 - Added `README.md` with a screenshot. **Why:** the repository is public, and visitors saw files without an explanation.
 - The full flow and one chat question worked in the page with `gpt-oss-120b`. See [note 11](11-ui-and-streaming.md).

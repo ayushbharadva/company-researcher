@@ -74,6 +74,13 @@ A page can add about 2,000 more. Groq allows 8,000 a minute, so a long chat gets
 
 With our main model, `gpt-oss-120b`, we asked one question in the page: "Who are their competitors?" It searched the web and gave a list with links.
 
+## Check yourself
+
+1. You ask "Who are their competitors?" in a new, empty chat. What do you get, and why?
+2. Where is the memory, and what is left after a restart?
+
+The answers are in [answers.md](answers.md).
+
 ## Good to read
 
 - [Short-term memory](https://docs.langchain.com/oss/python/langchain/short-term-memory)

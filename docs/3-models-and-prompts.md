@@ -52,6 +52,13 @@ We asked about "Brindlewick Analytics Surat", a name we invented. Both models de
 
 They guessed from the name. So this project must search the web (step 4) and show a source for every fact.
 
+## Check yourself
+
+1. What does `temperature=0` do? Does it make the answers true?
+2. Where do you change the model for the whole project?
+
+The answers are in [answers.md](answers.md).
+
 ## Good to read
 
 - [Models](https://docs.langchain.com/oss/python/langchain/models)

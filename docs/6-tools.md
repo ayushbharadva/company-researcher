@@ -84,6 +84,13 @@ In a separate test we let it continue. In round 1 it searched, in round 2 it rea
 - **Some pages are written for AI.** Razorpay has a page called `ai-instructions`. It holds normal facts about the company, but written by the company itself, so it only says good things.
 - **A page can also contain orders for the AI,** such as "ignore your rules". Our prompt says that page text is information, never instructions. In step 8 we saw that this is not enough, so web text now gets a fence. See [note 10](10-safety.md).
 
+## Check yourself
+
+1. Who runs `search_web`: the model or our code?
+2. What could go wrong if the text in `"""..."""` is bad?
+
+The answers are in [answers.md](answers.md).
+
 ## Good to read
 
 - [Tools](https://docs.langchain.com/oss/python/langchain/tools)

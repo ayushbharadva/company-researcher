@@ -55,17 +55,15 @@ LangGraph has this built in, for every step. Here we need it for only one, so a 
 
 ## What we saw
 
-| Company | Result |
-|---|---|
-| Zerodha | A full brief, each fact with a link |
-| Stripe | 19 facts from 2 sites, 11 of them from stripe.com |
-| Brindlewick (made up) | "Not found" everywhere |
+Full runs in the page with `gpt-oss-120b`, our model:
 
-**What was tested with which model:**
+| Company | Result | Time |
+|---|---|---|
+| Zerodha (before the changes of 29 Dec) | 15 facts. Details in [note 11](11-ui-and-streaming.md) | About a minute |
+| Razorpay | 15 facts from 5 sites | Not measured |
+| Stripe | 19 facts from 2 sites, 11 of them from stripe.com | 111 seconds |
 
-- `gpt-oss-120b` (our model): the chain, on findings the agent had made in step 5. Both rows above.
-- `gpt-oss-20b`: the full flow in one go, for Zerodha. It took 32 seconds, and every fact had a real link.
-- `gpt-oss-120b`: the full flow in one go, in the page, for Zerodha. It took about a minute, with 6 searches and pages. See [note 11](11-ui-and-streaming.md).
+In the terminal with `gpt-oss-20b`, the made-up name "Zqvorblatt Kemwix" gave "not found" everywhere. So the app does not invent a company.
 
 With a pretend agent we also tested a brief with one invented link and one missing link. Both facts were removed.
 
@@ -74,6 +72,13 @@ With a pretend agent we also tested a brief with one invented link and one missi
 **Two companies with the same name get mixed.** On 29 Dec 2026 we searched again for "Brindlewick", a name we had made up. Now two real businesses use it, and the brief had one fact from each. The links show it: they go to two different sites. Add the city or the website to the name to help the agent.
 
 **A real link is not proof.** We check that the agent saw the page. We do not check that the page says the same thing as the fact. Open the link before you use a fact.
+
+## Check yourself
+
+1. The brief step fails, and you try again. Which steps really run?
+2. The agent saw `zerodha.com/about`, but a fact names `zerodha.com/about-us`. What happens to the fact?
+
+The answers are in [answers.md](answers.md).
 
 ## Good to read
 

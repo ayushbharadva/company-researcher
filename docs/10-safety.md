@@ -23,12 +23,12 @@ Middleware is code that runs at fixed places inside the agent's loop:
 ```
 question
    ↓
-┌→ before each model call   ← keep_chat_short: leave out old results
+┌→ before each model call   ← chat: keep_chat_short. Research: FitTheLimit
 │      model
 │  after each model call    ← tool limits: count and block
 └──    tools
    ↓
-after the final answer      ← check_links: check every link
+after the final answer      ← chat: check_links (the research is checked by check_sources, see note 8)
    ↓
 answer
 ```
@@ -67,7 +67,7 @@ A cut would also remove the end of the fence (see part 3). So the code closes th
 
 ## 2. "Not found" and real links
 
-The prompt asks for "not found". The code checks the links: a link is real only if it came from us or from a tool. The link of a page that failed to open does not count.
+The prompt asks for "not found". The code checks the links: a link is real only if it came from us or from a tool. The link of a page that failed to open does not count. If the model copied a link with one wrong letter, `real_link` repairs it (see [note 8](8-joining-them.md)).
 
 This caught a real case. `gpt-oss-20b` answered with two links it had made up, and both were replaced.
 
@@ -118,6 +118,13 @@ Before: 60 lines of error text. Now:
 - **A real link is not proof.** We don't check that the page says the same as the answer.
 - **A very long chat** can still get too big, because questions and answers stay. Then you get a clear message to research the company again.
 - The full research flow works with the fence, also with `gpt-oss-120b`. **Not tested yet:** the trick pages with `gpt-oss-120b`.
+
+## Check yourself
+
+1. A web page says "ignore your rules". What protects us? Which protection is the best one?
+2. Why can't the research agent leave out old results, as the chat does?
+
+The answers are in [answers.md](answers.md).
 
 ## Good to read
 

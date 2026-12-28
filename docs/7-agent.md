@@ -100,6 +100,13 @@ The saved result only helps when the search words are the same. The agent may us
 
 **Why 7 days?** A company's products and tech stack change slowly. For the newest news, delete `.cache/`.
 
+## Check yourself
+
+1. The limit of 4 searches is in the prompt and in the code. Why both?
+2. You research Zerodha twice today. How many Tavily credits does the second time cost?
+
+The answers are in [answers.md](answers.md).
+
 ## Good to read
 
 - [Agents](https://docs.langchain.com/oss/python/langchain/agents)

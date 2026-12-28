@@ -75,7 +75,14 @@ We ran it several times, with both models. The products and the tech stack were 
 
 **The right shape does not mean the right facts.** Pydantic checks that `tech_stack` is a list of texts. It cannot check that they are true. That is why each fact will need a source.
 
+## Check yourself
+
+1. What does Pydantic check, and what can it not check?
+2. What could happen without "Empty list if none"?
+
+The answers are in [answers.md](answers.md).
+
 ## Good to read
 
 - [Structured output](https://docs.langchain.com/oss/python/langchain/structured-output)
-- [Pydantic models](https://docs.pydantic.dev/latest/concepts/models/)
+- [Pydantic models](https://pydantic.dev/docs/validation/latest/concepts/models/)

@@ -112,6 +112,13 @@ Done in 9 steps, with 6 searches and pages
 
 It took about a minute. The brief had 15 facts, each with a link. We looked up eleven details in the saved pages, for example "over 1.8 crore clients", "ScyllaDB" and "Fourth Cross". All eleven were there.
 
+## Check yourself
+
+1. What would you see with `invoke` in place of `astream_events`?
+2. Why don't we show the answer word by word?
+
+The answers are in [answers.md](answers.md).
+
 ## Good to read
 
 - [LangChain: streaming](https://docs.langchain.com/oss/python/langchain/streaming)

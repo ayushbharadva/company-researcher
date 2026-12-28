@@ -14,14 +14,7 @@ You: "Who are their competitors?"
 AGENT   answers, and remembers which company you mean
 ```
 
-## What works today
-
-```
-company → AGENT finds facts → CHAIN makes the brief → links are checked
-follow-up question → AGENT with memory → answer
-```
-
-You use it in the browser. Each step is shown while it happens.
+You use it in the browser. Each step is shown while it happens. To see which file does what, read the [code tour](12-code-tour.md).
 
 ## Why an agent and a chain?
 
@@ -48,7 +41,7 @@ An agent could also write the brief. But a chain is cheaper and easier to test, 
 | `app/chat.py` | The follow-up chat, with memory |
 | `app/safety.py` | Link checks, limits for long texts, the fence around web text, clear messages |
 | `app/api.py` | The API for the page. Sends the live steps |
-| `web/` | The page (Next.js) |
+| `web/` | The page (Next.js): `web/app/page.tsx` is the page, `web/components/` its parts, `web/lib/api.ts` talks to Python |
 | `app/cache.py` | Saves web results, so repeats cost no credits |
 | `.cache/` | The saved results. Safe to delete |
 | `lessons/` | One small script per step, to run and play with. `texts.py` has the sample texts |

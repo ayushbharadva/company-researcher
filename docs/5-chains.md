@@ -78,6 +78,13 @@ We use the last one. These are small tests, so they show a direction, not an exa
 
 **Learned:** when a model fails, test one change at a time. The bigger model alone did not help. Model, method and prompt had to fit together.
 
+## Check yourself
+
+1. In `make_brief | make_summary`, what gets lost? How do we keep it?
+2. Why is this a chain and not an agent?
+
+The answers are in [answers.md](answers.md).
+
 ## Good to read
 
 - [RunnableSequence, the `|` sign](https://reference.langchain.com/python/langchain-core/runnables/base/RunnableSequence)

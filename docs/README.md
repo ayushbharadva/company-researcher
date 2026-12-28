@@ -19,8 +19,14 @@ Notes in simple words. They explain what each part does, why we built it this wa
 | [9-chat-and-memory.md](9-chat-and-memory.md) | How the chat remembers (step 7) |
 | [10-safety.md](10-safety.md) | Middleware, fake links, trick pages and clear errors (step 8) |
 | [11-ui-and-streaming.md](11-ui-and-streaming.md) | The page, and how the live steps work (step 9) |
+| [12-code-tour.md](12-code-tour.md) | **How everything works together:** one click through all the files |
+| [answers.md](answers.md) | Answers to the "Check yourself" questions |
 | [setup.md](setup.md) | Keys, commands, and what to do when something fails |
 | [changes.md](changes.md) | What changed, when and why. Newest first |
+
+**Short on time?** Read [1](1-big-picture.md), [7](7-agent.md), [8](8-joining-them.md) and [12](12-code-tour.md).
+
+**How to learn from it:** read a note, run its lesson (the commands are in [setup.md](setup.md)), open the code file named at the top, then answer the questions. The code in the notes is sometimes shorter than in the file, so you see the idea first.
 
 ## Where we are
 
@@ -56,6 +62,8 @@ The full plan is in [PLAN.md](../PLAN.md).
 | Middleware | Code that runs inside the agent's loop, for example to count tool calls |
 | Cache | Saved results that we use again |
 | Memory | Earlier messages that we save and send again |
+| Checkpointer | The part that saves the memory of a chat |
+| Fence | Our marks around web text, so the AI knows that strangers wrote it |
 | Prompt injection | A text that gives orders to the AI, for example hidden in a web page |
 | Streaming | Sending each piece as soon as it exists, not everything at the end |
 | API | The address where one program asks another for something |

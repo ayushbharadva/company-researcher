@@ -97,7 +97,6 @@ It makes more mistakes than `gpt-oss-120b`. See the tests in [note 5](5-chains.m
 
 Careful: the findings are saved for 7 days, also when the smaller model made them. Delete `.cache/findings-*` to make them again.
 
-
 `--env-file .env` gives the keys to the program. `-m lessons.…` runs it from the project folder, so it can find `app`.
 
 ## When something fails

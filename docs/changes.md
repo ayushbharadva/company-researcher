@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 29 Dec 2026: docs checked against the code
+- New: [the code tour](12-code-tour.md), one click through all the files. **Why:** each note explained one idea, but none showed how the files work together.
+- New: two questions at the end of notes 2 to 11, with [answers](answers.md), and a table that compares our two projects in [note 2](2-langchain-and-langgraph.md).
+- **Fixed:** old test results in note 8, and the middleware picture in note 10.
+
 ## 29 Dec 2026: a general company researcher
 - Removed the role and the interview questions. You type only a company, or click one of six names. **Why:** Ayush wants to research a company also without an interview.
 - The flow is now: agent → brief → link check. `app/kit.py` is now `app/report.py`, and the API address `/kit` is `/report`.

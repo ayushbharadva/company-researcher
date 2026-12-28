@@ -71,6 +71,8 @@ With a pretend agent we also tested a brief with one invented link and one missi
 
 ## Be careful
 
+**Two companies with the same name get mixed.** On 29 Dec 2026 we searched again for "Brindlewick", a name we had made up. Now two real businesses use it, and the brief had one fact from each. The links show it: they go to two different sites. Add the city or the website to the name to help the agent.
+
 **A real link is not proof.** We check that the agent saw the page. We do not check that the page says the same thing as the fact. Open the link before you use a fact.
 
 ## Good to read

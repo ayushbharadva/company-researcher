@@ -39,6 +39,8 @@ class PretendModel(BaseChatModel):
         last_question = max(i for i, message in enumerate(messages) if message.type == "human")
         question = messages[last_question].text
         rounds = sum(message.type == "tool" for message in messages[last_question:])
+        if question == ADD_LINKS:  # only after "not found". There is still nothing to add
+            return ChatResult(generations=[ChatGeneration(message=AIMessage("not found"))])
         if "limit" in question.lower():
             raise NotAvailable("Today's free Groq requests for this model are used up. The next one is free in 14m24s.")
         research = "Research this company" in question
@@ -96,6 +98,7 @@ app.llm.get_structured_model = pretend_structured_model
 app.tools.saved_or_fetch = lambda kind, key, fetch: PAGES
 
 import app.report  # noqa: E402
+from app.agent import ADD_LINKS  # noqa: E402
 
 app.report.saved_or_fetch = lambda kind, key, fetch, good: fetch()  # never save pretend findings
 

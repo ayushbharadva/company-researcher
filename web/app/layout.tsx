@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import { Schibsted_Grotesk, Zilla_Slab } from "next/font/google";
 import "./globals.css";
 
-const font = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font" });
+// Two voices: the brief looks printed, the controls around it don't
+const print = Zilla_Slab({ subsets: ["latin"], weight: ["400", "600"], variable: "--print" });
+const tool = Schibsted_Grotesk({ subsets: ["latin"], variable: "--tool" });
 
 export const metadata: Metadata = {
   title: "Company Researcher",
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={font.variable}>
+    <html lang="en" className={`${print.variable} ${tool.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -7,7 +7,7 @@ export function Steps({ steps, state }: Props) {
   const searches = steps.filter((step) => step.type === "tool").length;
   const title = {
     running: "Working. This can take a minute or two.",
-    done: `Done in ${steps.length} steps, with ${searches} searches and pages`,
+    done: searches ? `Done in ${steps.length} steps, with ${searches} searches and pages` : "Done, with the research from last time",
     failed: "Stopped",
   }[state];
 
@@ -18,8 +18,7 @@ export function Steps({ steps, state }: Props) {
       <ol aria-live="polite">
         {steps.map((step, index) => (
           <li key={index} className={step.type} data-now={state === "running" && index === steps.length - 1}>
-            {step.text}
-            {step.type === "tool" && <span> {step.detail}</span>}
+            <span>{step.text} {step.type === "tool" && <b>{step.detail}</b>}</span>
           </li>
         ))}
       </ol>

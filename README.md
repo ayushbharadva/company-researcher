@@ -4,7 +4,7 @@ Type a company and a role, and get a short interview brief with sources. Then as
 
 I built it step by step to learn **LangChain**: one agent and one chain, each where it fits. The steps are in [PLAN.md](PLAN.md), and simple notes about every part are in [docs/](docs/README.md).
 
-![A brief about Zerodha, with a link behind each fact, and the chat](screenshot.jpg)
+![A brief about Zerodha. The site zerodha.com is chosen, so every fact from it is marked in yellow](screenshot.jpg)
 
 ## How it works
 

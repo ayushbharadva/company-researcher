@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { askQuestion, type Step } from "@/lib/api";
+import { siteOf } from "./SourceLink";
 
 type Message = { from: "you" | "ai" | "error"; text: string };
 
@@ -17,7 +18,10 @@ function Answer({ text }: { text: string }) {
       remarkPlugins={[remarkGfm]}
       disallowedElements={["img"]}
       components={{
-        a: ({ href, children }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>,
+        // A long link shows only its site, like in the brief
+        a: ({ href = "", children }) => (
+          <a href={href} title={href} target="_blank" rel="noreferrer">{String(children).startsWith("http") ? siteOf(href) : children}</a>
+        ),
         table: ({ children }) => <div className="table"><table>{children}</table></div>,
       }}
     >
@@ -31,11 +35,12 @@ export function Chat({ chatId, company }: { chatId: string; company: string }) {
   const [question, setQuestion] = useState("");
   const [step, setStep] = useState<Step | null>(null); // what the AI does now
   const [busy, setBusy] = useState(false);
-  const list = useRef<HTMLDivElement>(null);
+  const last = useRef<HTMLParagraphElement>(null); // your newest question
 
+  // Go to the question, not to the end, so you read the answer from its beginning
   useEffect(() => {
-    list.current?.scrollTo({ top: list.current.scrollHeight });
-  }, [messages, step]);
+    last.current?.scrollIntoView(); // the braces matter: new browsers return a promise here, and React can't use it
+  }, [messages]);
 
   async function ask(text: string) {
     if (!text.trim() || busy) return;
@@ -53,32 +58,43 @@ export function Chat({ chatId, company }: { chatId: string; company: string }) {
     }
   }
 
+  const newest = messages.findLastIndex((message) => message.from === "you");
+
   return (
-    <section className="card chat">
-      <h2>Ask about {company}</h2>
-      <div className="messages" ref={list} aria-live="polite">
-        {messages.map((message, index) => (
-          <div key={index} className={message.from}>
-            {message.from === "ai" ? <Answer text={message.text} /> : message.text}
-          </div>
-        ))}
-        {busy && <p className="dim now">{step?.type === "tool" ? `${step.text} ${step.detail}` : "Thinking"}</p>}
-      </div>
-      {messages.length === 0 && (
-        <div className="ideas">
-          {IDEAS.map((idea) => <button key={idea} type="button" onClick={() => ask(idea)}>{idea}</button>)}
-        </div>
-      )}
-      <form onSubmit={(event) => { event.preventDefault(); ask(question); }}>
+    <>
+      {/* Questions and answers become a part of the brief */}
+      <section className="part talk" aria-live="polite">
+        {messages.length === 0 && (
+          <>
+            <h3>Ask about {company}</h3>
+            <div className="ideas">
+              {IDEAS.map((idea) => <button key={idea} type="button" onClick={() => ask(idea)}>{idea}</button>)}
+            </div>
+          </>
+        )}
+        {messages.map((message, index) => {
+          if (message.from === "ai") return <div key={index} className="answer"><Answer text={message.text} /></div>;
+          if (message.from === "error") return <p key={index} className="error">{message.text}</p>;
+          return (
+            <Fragment key={index}>
+              <h3>You asked</h3>
+              <p className="you" ref={index === newest ? last : null}><mark>{message.text}</mark></p>
+            </Fragment>
+          );
+        })}
+        {busy && <p className="working"><span>{step?.type === "tool" ? `${step.text} ${step.detail}` : "Thinking"}</span></p>}
+      </section>
+
+      <form className="composer" onSubmit={(event) => { event.preventDefault(); ask(question); }}>
         <input
-          aria-label="Your question"
-          placeholder="Your question"
+          aria-label={`Ask about ${company}`}
+          placeholder={`Ask about ${company}`}
           value={question}
           maxLength={500}
           onChange={(event) => setQuestion(event.target.value)}
         />
         <button disabled={busy || !question.trim()}>Ask</button>
       </form>
-    </section>
+    </>
   );
 }

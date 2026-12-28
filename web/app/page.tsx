@@ -30,8 +30,10 @@ export default function Page() {
     }
   }
 
+  const used = running || steps.length > 0 || error !== "";
+
   return (
-    <main>
+    <main data-used={used}>
       <h1>Company Researcher</h1>
       <form
         className="ask"
@@ -48,18 +50,26 @@ export default function Page() {
         </p>
         <button disabled={running}>{running ? "Researching…" : "Research"}</button>
       </form>
+      {!used && (
+        <p className="promise">
+          In about a minute you get what they do, their products, tech stack and news, with a source for every fact, and
+          questions for both sides of the table.
+        </p>
+      )}
 
       {(running || steps.length > 0) && <Steps steps={steps} state={running ? "running" : error ? "failed" : "done"} />}
       {error && <p className="error" role="alert">{error}</p>}
 
       {kit && (
-        <div className="result">
-          <div>
-            <BriefView kit={kit} />
-            {kit.questions && <Questions questions={kit.questions} />}
-          </div>
+        <div className="result" key={kit.chat_id}>
+          <BriefView kit={kit} />
           {/* No questions means that nothing was found, so there is nothing to talk about */}
-          {kit.questions && <Chat key={kit.chat_id} chatId={kit.chat_id} company={kit.brief.name || kit.company} />}
+          {kit.questions && (
+            <>
+              <Questions questions={kit.questions} />
+              <Chat chatId={kit.chat_id} company={kit.brief.name || kit.company} />
+            </>
+          )}
         </div>
       )}
     </main>

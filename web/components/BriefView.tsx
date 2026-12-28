@@ -1,46 +1,67 @@
-import type { Fact, Kit } from "@/lib/api";
-import { SourceLink } from "./SourceLink";
+"use client";
 
-function Facts({ title, facts }: { title: string; facts: Fact[] }) {
-  return (
-    <section>
-      <h3>{title}</h3>
-      {facts.length === 0 ? (
-        <p className="dim">Not found</p>
-      ) : (
-        <ul>
-          {facts.map((fact, index) => (
-            <li key={index}>
-              {fact.text} <SourceLink url={fact.source} />
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
-  );
-}
+import { useState } from "react";
+import type { Kit } from "@/lib/api";
+import { siteOf, SourceLink } from "./SourceLink";
+
+const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
 export function BriefView({ kit }: { kit: Kit }) {
   const { brief, removed, company } = kit;
-  const nothing = [brief.what_they_do, brief.products, brief.tech_stack, brief.recent_news].every((list) => !list.length);
+  const [marked, setMarked] = useState(""); // the site whose facts are highlighted now
 
-  if (nothing)
+  const parts = [
+    { title: "What they do", facts: brief.what_they_do },
+    { title: "Products", facts: brief.products },
+    { title: "Tech stack", facts: brief.tech_stack },
+    { title: "Recent news", facts: brief.recent_news },
+  ];
+  const all = parts.flatMap((part) => part.facts);
+
+  if (!all.length)
     return (
-      <section className="card">
+      <section className="nothing">
         <h2>Nothing found about {company}</h2>
         <p>Check the spelling, or add the city or the website to the name.</p>
       </section>
     );
 
+  const sites = new Map<string, number>(); // site → how many facts come from it
+  for (const fact of all) sites.set(siteOf(fact.source), (sites.get(siteOf(fact.source)) ?? 0) + 1);
+
   return (
-    <article className="card brief">
+    <article>
       <h2>{brief.name}</h2>
-      <Facts title="What they do" facts={brief.what_they_do} />
-      <Facts title="Products" facts={brief.products} />
-      <Facts title="Tech stack" facts={brief.tech_stack} />
-      <Facts title="Recent news" facts={brief.recent_news} />
+      <p className="origin">
+        {plural(all.length, "fact")} from {plural(sites.size, "site")}. Choose a site to mark what it says.
+      </p>
+      <div className="sites" role="group" aria-label="Mark the facts of one site">
+        {[...sites].sort((a, b) => b[1] - a[1]).map(([site, count]) => (
+          <button key={site} type="button" aria-pressed={marked === site} onClick={() => setMarked(marked === site ? "" : site)}>
+            {site} <span>{count}</span>
+          </button>
+        ))}
+      </div>
+
+      {parts.map(({ title, facts }) => (
+        <section key={title} className="part">
+          <h3>{title}</h3>
+          {facts.length === 0 ? (
+            <p className="dim">Not found</p>
+          ) : (
+            <ul>
+              {facts.map((fact, index) => (
+                <li key={index} className="fact">
+                  <span>{marked === siteOf(fact.source) ? <mark>{fact.text}</mark> : fact.text}</span>
+                  <SourceLink url={fact.source} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
       {removed > 0 && (
-        <p className="dim">
+        <p className="dim removed">
           {removed === 1 ? "1 fact was" : `${removed} facts were`} left out, because the AI never saw the page it named.
         </p>
       )}

@@ -77,6 +77,18 @@ In the browser, `web/lib/api.ts` reads the lines. A piece can stop in the middle
 | `unknown` | "Nothing found" |
 | `table` in a question | An answer with a table |
 
+## The design
+
+The idea: a printed brief that somebody marked up with highlighters.
+
+- **Choose a site, and everything it says is marked in yellow.** Example: choose `zerodha.com`, and 7 of 15 facts light up. So you see at once how much you know from the company itself, and how much from others.
+- Pink marks what they may ask you. Green marks what you can ask them.
+- Your chat questions are added to the same document, under "You asked".
+- Two fonts: Zilla Slab for the document, Schibsted Grotesk for buttons and labels.
+- All colours and sizes are in `web/app/globals.css`. There is no design library.
+
+**Learned:** `useEffect(() => element.scrollIntoView())` returns the result of `scrollIntoView`. React expects a cleanup function or nothing, so the page crashed in a browser where the result was a promise. With `{ }` around it, nothing is returned. The type check did not find this, only a real click did.
+
 ## Good to know
 
 - Nothing is saved. When you reload the page, the result is gone. The research stays in `.cache/` for 7 days, so the next run is faster.

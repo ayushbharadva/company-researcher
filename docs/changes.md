@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 29 Dec 2026: new design
+- The page now looks like a brief marked up with highlighters. Choose a site to mark every fact from it. See [note 11](11-ui-and-streaming.md). **Why:** the source of each fact is the best part of this project, and the old page hid it in small links.
+- When the saved research is used, the page says "Done, with the research from last time". Before, it said "0 searches".
+- New screenshot in `README.md`.
+- **Fixed while testing:** the page crashed after a chat question.
+
 ## 28 Dec 2026: shorter README
 - Removed the section "Why not LangGraph?" from `README.md`, because Ayush asked for it. The comparison is still in [note 2](2-langchain-and-langgraph.md).
 

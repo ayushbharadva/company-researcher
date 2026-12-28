@@ -1,16 +1,17 @@
 import type { Kit } from "@/lib/api";
 
+/** Two kinds of questions, each with its own marker colour. */
 export function Questions({ questions }: { questions: NonNullable<Kit["questions"]> }) {
   return (
-    <div className="questions">
-      <section className="card">
-        <h2>They may ask you</h2>
-        <ol>{questions.they_may_ask.map((question) => <li key={question}>{question}</li>)}</ol>
+    <>
+      <section className="part">
+        <h3><mark className="pink">They may ask you</mark></h3>
+        <ul>{questions.they_may_ask.map((question) => <li key={question}>{question}</li>)}</ul>
       </section>
-      <section className="card">
-        <h2>You can ask them</h2>
-        <ol>{questions.you_can_ask.map((question) => <li key={question}>{question}</li>)}</ol>
+      <section className="part">
+        <h3><mark className="green">You can ask them</mark></h3>
+        <ul>{questions.you_can_ask.map((question) => <li key={question}>{question}</li>)}</ul>
       </section>
-    </div>
+    </>
   );
 }

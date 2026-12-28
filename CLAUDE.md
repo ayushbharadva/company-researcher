@@ -1,6 +1,6 @@
 # company-researcher
 
-Type a company and a role, and get an interview brief with sources. Built to learn LangChain: one chain and one agent.
+Type a company, and get a brief with sources. It is a general company researcher: nothing about interviews or jobs. Built to learn LangChain: one chain and one agent.
 Steps and progress: `PLAN.md`. How everything works: `docs/`.
 
 ## Always keep `docs/` up to date
@@ -48,7 +48,7 @@ How to write the notes:
 - `uv run --env-file .env python -m lessons.step3_chain`: step 3
 - `uv run --env-file .env python -m lessons.step4_tools "What does Razorpay do?"`: step 4
 - `uv run --env-file .env python -m lessons.step5_agent "Zerodha"`: step 5
-- `uv run --env-file .env python -m lessons.step6_join "Zerodha" "AI Engineer"`: step 6, the full flow
+- `uv run --env-file .env python -m lessons.step6_join "Zerodha"`: step 6, the full flow
 - `uv run --env-file .env python -m lessons.step7_chat "Zerodha"`: step 7, the chat
 - `uv run python -m lessons.step8_safety`: step 8, free, needs no key
 - `uv run --env-file .env uvicorn app.api:api --port 8001` and `npm --prefix web run dev`: the app, on http://127.0.0.1:3001

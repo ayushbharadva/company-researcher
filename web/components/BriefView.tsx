@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import type { Kit } from "@/lib/api";
+import type { Report } from "@/lib/api";
 import { siteOf, SourceLink } from "./SourceLink";
 
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
-export function BriefView({ kit }: { kit: Kit }) {
-  const { brief, removed, company } = kit;
+export function BriefView({ report }: { report: Report }) {
+  const { brief, removed, company } = report;
   const [marked, setMarked] = useState(""); // the site whose facts are highlighted now
 
   const parts = [
@@ -21,8 +21,12 @@ export function BriefView({ kit }: { kit: Kit }) {
   if (!all.length)
     return (
       <section className="nothing">
-        <h2>Nothing found about {company}</h2>
-        <p>Check the spelling, or add the city or the website to the name.</p>
+        <h2>{removed ? `No facts with a source about ${company}` : `Nothing found about ${company}`}</h2>
+        <p>
+          {removed
+            ? "The AI found something, but did not say on which page. Please try again."
+            : "Check the spelling, or add the city or the website to the name."}
+        </p>
       </section>
     );
 

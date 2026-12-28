@@ -10,11 +10,9 @@ export type Brief = {
   recent_news: Fact[];
 };
 
-export type Kit = {
+export type Report = {
   company: string;
-  role: string;
   brief: Brief;
-  questions: { they_may_ask: string[]; you_can_ask: string[] } | null; // empty when no facts were found
   removed: number; // facts left out, because the agent never saw their link
   chat_id: string;
 };
@@ -23,7 +21,7 @@ export type Step = { type: "stage"; text: string } | { type: "tool"; text: strin
 
 type Line =
   | Step
-  | ({ type: "kit" } & Kit)
+  | ({ type: "report" } & Report)
   | { type: "answer"; text: string }
   | { type: "error"; text: string };
 
@@ -57,8 +55,8 @@ async function run(path: string, body: object, onStep: (step: Step) => void) {
   throw new Error("The connection stopped before the result arrived. Please try again.");
 }
 
-export async function getKit(company: string, role: string, onStep: (step: Step) => void) {
-  return (await run("/kit", { company, role }, onStep)) as Kit;
+export async function getReport(company: string, onStep: (step: Step) => void) {
+  return (await run("/report", { company }, onStep)) as Report;
 }
 
 export async function askQuestion(chatId: string, question: string, onStep: (step: Step) => void) {

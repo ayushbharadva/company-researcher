@@ -74,7 +74,7 @@ uv run --env-file .env python -m lessons.step5_agent "Zerodha"
 ```
 
 ```bash
-uv run --env-file .env python -m lessons.step6_join "Zerodha" "AI Engineer"
+uv run --env-file .env python -m lessons.step6_join "Zerodha"
 ```
 
 ```bash

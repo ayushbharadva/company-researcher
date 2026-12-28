@@ -18,7 +18,7 @@ In step 4 we wrote one round by hand. `create_agent` gives us the whole loop:
 
 ```python
 research_agent = create_agent(
-    model=get_model(), tools=TOOLS, system_prompt=RESEARCH_PROMPT, middleware=TOOL_LIMITS
+    model=get_model(), tools=TOOLS, system_prompt=RESEARCH_PROMPT, middleware=MIDDLEWARE
 )
 result = research_agent.invoke({"messages": [{"role": "user", "content": "Research Zerodha"}]})
 ```
@@ -41,7 +41,7 @@ read_page:  http://zerodha.com/products
 
 We checked this answer against the saved pages. Every link was real, and all 37 names we looked for were on the pages.
 
-## Three problems we found
+## Five problems we found
 
 **1. It did not know today's date.** It searched for news from 2024, but it is 2026. A model only knows the time it was trained. So `research()` puts today's date in the question. The next run searched "Zerodha news December 2026" and found current news.
 
@@ -61,6 +61,17 @@ The lesson prints every search the agent **asked** for, also the blocked ones.
 
 **3. The emergency brake was too tight.** `recursion_limit` stops an agent that never ends. We set 20. But each round takes about 3 inner steps, so 6 rounds already crashed. It is 50 now.
 
+**4. It forgot the links.** For Razorpay it found a lot, but wrote its sources as `【6†L1-L8】` and not as links. Our check then removed every fact, and the page said "Nothing found about Razorpay". Now:
+
+- The prompt asks for full links, and never marks.
+- `research()` looks at the answer. If a link is missing, it asks the agent once to write the answer again. This costs 1 request, and only when it is needed.
+
+After the change, the same click gave 15 facts from 5 sites.
+
+**5. It still used old news and the wrong tech stack.** Knowing the date was not enough: it searched "Razorpay 2024 news". And it took the tech stack from a guide for shops that connect to Razorpay. So the question now gives the exact search words, "Razorpay news 2026", and the prompt says that tech stack means what the company itself builds with. The next run found news from October and November 2026.
+
+**Learned:** an exact instruction ("search these words") works better than a fact the model has to use by itself ("today is ...").
+
 ## Spending little
 
 Two services have limits:
@@ -68,7 +79,7 @@ Two services have limits:
 | Service | Limit on our free plan | One company uses |
 |---|---|---|
 | Tavily (web) | 1,000 credits a **month** | At most 4 searches + 2 pages, so about 4 to 5 credits |
-| Groq (model) | 100 requests a **day** and 8,000 tokens a **minute** for this model | One request for each round, plus the answer. The made-up company took 9 |
+| Groq (model) | 100 requests a **day** and 8,000 tokens a **minute** for this model | One request for each round, plus the answer, plus 1 if links are missing. The made-up company took 9 |
 
 So Groq is the tighter limit. It is also why a run can take a minute or more: the app waits when the minute is full.
 

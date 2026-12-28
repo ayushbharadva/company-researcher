@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 29 Dec 2026: a general company researcher
+- Removed the role and the interview questions. You type only a company, or click one of six names. **Why:** Ayush wants to research a company also without an interview.
+- The flow is now: agent → brief → link check. `app/kit.py` is now `app/report.py`, and the API address `/kit` is `/report`.
+- Lesson 3 joins the brief with a one-sentence summary. The summary is only in the lesson.
+- **Fixed:** "Nothing found about Razorpay", although the agent had found a lot. It had written its sources without links. See problem 4 in [note 7](7-agent.md).
+- **Fixed:** findings without links were saved for 7 days, so the wrong result came back each time.
+- **Fixed:** a research with long pages was too big for Groq's free plan. See [note 10](10-safety.md).
+- **Fixed:** "Recent news" was from 2023 and 2024. Now it is from the last 12 months.
+- **Fixed:** one wrong letter in a long link removed 7 facts about Stripe. Now an almost right link is replaced by the real one. See [note 8](8-joining-them.md).
+- The agent prefers the company's own website, and avoids posts on social media.
+- Checked with the real AI in the page: Stripe, 19 facts from 2 sites, in 111 seconds.
+- **Learned:** we had tested the full flow with only one real company, Zerodha. The next two showed five problems. Test with more than one example.
+
 ## 29 Dec 2026: new design
 - The page now looks like a brief marked up with highlighters. Choose a site to mark every fact from it. See [note 11](11-ui-and-streaming.md). **Why:** the source of each fact is the best part of this project, and the old page hid it in small links.
 - When the saved research is used, the page says "Done, with the research from last time". Before, it said "0 searches".

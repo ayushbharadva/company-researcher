@@ -10,6 +10,7 @@ Code: `app/safety.py` and `lessons/step8_safety.py` (free: it uses a pretend mod
 |---|---|---|
 | Too many searches | Block the extra ones | `ToolCallLimitMiddleware` |
 | A long chat is too big for the model | Leave out old search results | `keep_chat_short` |
+| The web texts of one research are too big for the model | Cut the longest ones | `FitTheLimit` |
 | The model invents a link | Replace it with "(link removed: not a page I saw)" | `check_links` |
 | A web page gives orders to the AI | Put a fence around web text | `as_web_text` |
 | The search service is broken | Stop with a clear message | `NotAvailable` |
@@ -59,6 +60,10 @@ memory keeps:   result 1 ... result 6
 Questions, answers and the research always stay.
 
 **Why not summarise the chat?** LangChain can do that too (`SummarizationMiddleware`). But each summary needs an extra model request, and we have only 100 a day. Leaving out is free.
+
+**And the research agent?** There we can't leave out old results, because the brief needs the facts from all of them. Groq's free plan takes 8,000 tokens in one request, and 4 searches and 2 long pages were once too much, so the run failed. `FitTheLimit` cuts the longest texts until all of them fit. Our test: 32,858 characters became 17,658, and short texts stay whole.
+
+A cut would also remove the end of the fence (see part 3). So the code closes the fence again after each cut.
 
 ## 2. "Not found" and real links
 
@@ -111,7 +116,7 @@ Before: 60 lines of error text. Now:
 
 - **The fence is not a wall.** Four tests are few, and new tricks appear. What really protects us: the tools can only search and read. They cannot send, buy or delete anything. Think again before you add such a tool.
 - **A real link is not proof.** We don't check that the page says the same as the answer.
-- **A very long chat** can still get too big, because questions and answers stay. Then you get a clear message to start a new chat.
+- **A very long chat** can still get too big, because questions and answers stay. Then you get a clear message to research the company again.
 - The full research flow works with the fence, also with `gpt-oss-120b`. **Not tested yet:** the trick pages with `gpt-oss-120b`.
 
 ## Good to read

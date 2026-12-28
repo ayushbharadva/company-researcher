@@ -5,14 +5,14 @@ Code: `app/chains.py` and `lessons/step3_chain.py`
 ## The flow
 
 ```
-{text, role}
-     ↓  make_brief
-{text, role, brief}
-     ↓  make_questions
-{text, role, brief, questions}
+{text}
+   ↓  make_brief
+{text, brief}
+   ↓  make_summary
+{text, brief, summary}
 ```
 
-You give a text about a company and a role. You get the brief and the interview questions.
+You give a text about a company. You get the brief, and one sentence for a friend. The summary is only in the lesson, to show how two steps are joined. The app itself uses the brief.
 
 ## The `|` sign
 
@@ -34,31 +34,31 @@ The result is also a chain part. So small chains can be joined into bigger ones,
 ## The problem: earlier results get lost
 
 ```python
-simple_chain = make_brief | simple_prompt | get_structured_model(Questions)
+make_summary = summary_prompt | get_model()
+simple_chain = make_brief | make_summary
 ```
 
-This gives back **only** the questions. The brief went in, was used, and is gone. But our screen needs both.
+This gives back **only** the summary. The brief went in, was used, and is gone. But we want both.
 
 ## The fix: add, don't replace
 
 ```python
-interview_kit = (
-    RunnablePassthrough.assign(brief=make_brief)
-    | RunnablePassthrough.assign(questions=make_questions)
-)
+full_chain = RunnablePassthrough.assign(brief=make_brief) | RunnablePassthrough.assign(summary=make_summary)
 ```
 
 `RunnablePassthrough.assign(brief=make_brief)` means: "keep everything you got, and add a key `brief`". Think of a tray that moves along a counter. Each step puts one more thing on it.
 
 ## Why this way?
 
-**Why two small steps and not one big prompt?** Each step has one job, so we can test it alone. And the questions are made from clean facts, not from a messy page.
+**Why two small steps and not one big prompt?** Each step has one job, so we can test it alone. And the summary is made from clean facts, not from a messy page.
 
-**Why a chain and not an agent?** The order never changes: first the brief, then the questions. The model has nothing to decide.
+**Why a chain and not an agent?** The order never changes: first the brief, then the summary. The model has nothing to decide.
 
 **Why not LangGraph?** If a step fails, we start again and lose a few seconds.
 
 ## What went wrong, and how we fixed it
+
+At that time the second step wrote interview questions, in two lists. That step is gone since 29 Dec 2026, but what we learned about models is still true.
 
 **1. The model filled in only half of the form.** With `gpt-oss-20b`, `you_can_ask` was often missing, so Groq refused the answer. We tried other setups. Rate limit errors are not counted:
 
@@ -77,10 +77,6 @@ We use the last one. These are small tests, so they show a direction, not an exa
 **2. Too many requests.** This Groq account allows 10 requests a minute for each model, and one run of the chain uses 2. So the model now waits and tries again (`max_retries=5` in `app/llm.py`). We sent 15 calls at once, and all 15 worked. It took 72 seconds.
 
 **Learned:** when a model fails, test one change at a time. The bigger model alone did not help. Model, method and prompt had to fit together.
-
-## Still not perfect
-
-A question sometimes assumes something that is not in the brief. One asked about "time-series data from shop sensors", but the text has no sensors. The prompt forbids it, and it still happens. Read the questions as ideas, not as facts.
 
 ## Good to read
 

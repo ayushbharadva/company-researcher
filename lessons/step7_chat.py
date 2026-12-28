@@ -8,7 +8,7 @@ Then type "new" and ask the same question. The new chat doesn't know who "they" 
 import sys
 
 from app.chat import ask, start_chat
-from app.kit import find_facts
+from app.report import find_facts
 from app.safety import NotAvailable, clear_messages
 
 company = sys.argv[1] if len(sys.argv) > 1 else "Zerodha"

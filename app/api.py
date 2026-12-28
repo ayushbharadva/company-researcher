@@ -9,7 +9,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from app.chat import chat_agent, chat_exists, chat_settings, start_chat
-from app.kit import company_kit
+from app.report import company_report
 from app.safety import NotAvailable, clear_messages
 
 api = FastAPI(title="Company Researcher")
@@ -18,14 +18,12 @@ api = FastAPI(title="Company Researcher")
 STAGES = {
     "find_facts": "Researching the company",
     "make_sourced_brief": "Writing the brief",
-    "add_questions": "Writing the questions",
 }
 TOOL_TEXTS = {"search_web": "Searching", "read_page": "Reading"}
 
 
-class KitRequest(BaseModel):
+class ReportRequest(BaseModel):
     company: str = Field(min_length=1, max_length=100)
-    role: str = Field(min_length=1, max_length=100)
 
 
 class ChatRequest(BaseModel):
@@ -69,18 +67,16 @@ def as_lines(events: AsyncIterator[dict]) -> StreamingResponse:
     return StreamingResponse(lines(), media_type="application/x-ndjson")
 
 
-@api.post("/kit")
-async def kit(request: KitRequest):
+@api.post("/report")
+async def report(request: ReportRequest):
     async def events():
-        async for event in run_live(company_kit, request.model_dump()):
+        async for event in run_live(company_report, request.model_dump()):
             if event["type"] == "result":
                 done = event["result"]
                 event = {
-                    "type": "kit",
+                    "type": "report",
                     "company": done["company"],
-                    "role": done["role"],
                     "brief": done["brief"].model_dump(),
-                    "questions": done["questions"].model_dump() if done["questions"] else None,
                     "removed": done["removed"],
                     "chat_id": start_chat(done["company"], done["text"]),
                 }

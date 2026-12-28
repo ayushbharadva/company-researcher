@@ -12,7 +12,7 @@ from app.llm import get_model
 from app.safety import check_links, clear_messages, keep_chat_short
 from app.tools import TOOLS
 
-CHAT_PROMPT = """You answer a job candidate's questions about a company.
+CHAT_PROMPT = """You answer questions about a company.
 
 Rules:
 - First look in the research and the chat so far. Search the web only if the answer is not there.

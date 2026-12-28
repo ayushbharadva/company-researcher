@@ -8,7 +8,7 @@ import { siteOf } from "./SourceLink";
 
 type Message = { from: "you" | "ai" | "error"; text: string };
 
-const IDEAS = ["Who are their competitors?", "What should I read before the interview?"];
+const IDEAS = ["Who are their competitors?", "How do they make money?"];
 
 /** The answer is Markdown: bold text, lists and tables. Pictures are blocked, because a web page could sneak one in. */
 function Answer({ text }: { text: string }) {

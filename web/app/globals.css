@@ -1,4 +1,4 @@
-/* A printed brief, marked up with highlighters. light-dark(for light, for dark) follows your computer. */
+/* A printed brief, marked up with a highlighter. light-dark(for light, for dark) follows your computer. */
 :root {
   color-scheme: light dark;
   --paper: light-dark(#ffffff, #2a273f);
@@ -7,10 +7,8 @@
   --line: light-dark(#d9d8e4, #474363);
   --edge: light-dark(#807e98, #8c88ab);
   --bad: light-dark(#a8123b, #ffb0c0);
-  /* Markers look the same in light and dark, and always have dark text on them */
+  /* The marker looks the same in light and dark, and always has dark text on it */
   --yellow: #fbee3f;
-  --pink: #ffa9cf;
-  --green: #9eeeb0;
   --on-marker: #1a1930;
 }
 
@@ -33,8 +31,6 @@ mark {
   background: linear-gradient(var(--yellow) 0 0) no-repeat 0 0 / 100% 100%;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-.pink { background-image: linear-gradient(var(--pink) 0 0); }
-.green { background-image: linear-gradient(var(--green) 0 0); }
 .fact mark { animation: draw 0.35s ease-out; }
 @keyframes draw { from { background-size: 0 100%; } }
 
@@ -47,9 +43,12 @@ mark {
 }
 .ask input::placeholder { color: var(--on-marker); opacity: 0.62; }
 .ask button { margin-top: 32px; padding: 14px 30px; font-size: 18px; }
-.promise { max-width: 56ch; text-wrap: pretty; margin: 28px 0 60px; color: var(--dim); font-size: 18px; }
+.try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 36px; }
+.try p { margin-right: 6px; }
+.promise { max-width: 56ch; text-wrap: pretty; margin: 36px 0 60px; color: var(--dim); font-size: 18px; }
 [data-used="true"] .ask { margin-top: 24px; }
 [data-used="true"] .ask p { font-size: clamp(28px, 4vw, 42px); }
+[data-used="true"] .try { margin-top: 20px; }
 [data-used="true"] .ask button { margin-top: 18px; padding: 10px 22px; font-size: 16px; }
 
 /* What the AI does now. The marker runs over the step it is working on */
@@ -82,7 +81,6 @@ mark {
 
 .part { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 4px 32px; padding: 26px 0; border-top: 1px solid var(--line); }
 .part h3 { font-size: 16px; line-height: 1.7; font-weight: 600; }
-.part h3 mark { margin-left: 0; }
 .part li, .answer { font: 400 20px/1.45 var(--print), serif; }
 .part li + li { margin-top: 12px; }
 .fact { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 24px; }
@@ -99,8 +97,8 @@ mark {
 .talk h3:not(:first-child) { margin-top: 28px; }
 .talk h3:not(:first-child) + * { margin-top: 28px; }
 .ideas { display: flex; flex-wrap: wrap; gap: 8px; }
-.ideas button { padding: 8px 14px; text-align: left; font-weight: 500; color: var(--ink); background: none; border: 1px solid var(--edge); }
-.ideas button:hover { border-color: var(--ink); }
+:is(.ideas, .try) button { padding: 8px 14px; text-align: left; font-weight: 500; color: var(--ink); background: none; border: 1px solid var(--edge); }
+:is(.ideas, .try) button:hover { border-color: var(--ink); }
 .you { font: 600 20px/1.5 var(--print), serif; scroll-margin-top: 32px; overflow-wrap: anywhere; }
 .working { margin-top: 10px; overflow-wrap: anywhere; }
 .talk .error { margin-top: 10px; }

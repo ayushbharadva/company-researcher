@@ -8,7 +8,7 @@ const tool = Schibsted_Grotesk({ subsets: ["latin"], variable: "--tool" });
 
 export const metadata: Metadata = {
   title: "Company Researcher",
-  description: "Know the company before your interview.",
+  description: "Facts about any company, with a source for each one.",
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

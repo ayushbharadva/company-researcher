@@ -2,6 +2,7 @@
 
 It is free and needs no keys. Use it to try the page, or to change it.
 Run: uv run python -m lessons.step9_pretend_server
+Every company gives the same made-up result, Kavro.
 Words to try in the company name or a question: "limit" shows an error, "unknown" finds nothing.
 In a question also: "table" answers with a table and a picture. The page must not load the picture.
 """
@@ -17,7 +18,7 @@ from langchain_core.runnables import RunnableLambda
 import app.llm
 import app.tools
 from app.safety import NotAvailable
-from app.schemas import Fact, Questions, SourcedBrief
+from app.schemas import Fact, SourcedBrief
 
 ABOUT, BLOG, NEWS = "https://kavro.example/about", "https://kavro.example/blog/stack", "https://news.example/kavro-pune"
 PAGES = f"About Kavro\n{ABOUT}\nTech blog\n{BLOG}\nNews\n{NEWS}\nRivals\nhttps://news.example/rivals"
@@ -51,7 +52,7 @@ class PretendModel(BaseChatModel):
             call = {"name": name, "args": {argument: value}, "id": f"{len(messages)}"}
             reply = AIMessage("", tool_calls=[call])
         elif research:
-            reply = AIMessage("not found" if "unknown" in question.lower() else "Findings about Kavro")
+            reply = AIMessage("not found" if "unknown" in question.lower() else f"Findings about Kavro {ABOUT}")
         elif "unknown" in question.lower():
             reply = AIMessage("not found")
         elif "table" in question.lower():
@@ -74,19 +75,10 @@ class PretendModel(BaseChatModel):
 def pretend_structured_model(schema):
     def answer(prompt):
         time.sleep(1.2)
-        if schema is Questions:
-            return Questions(
-                they_may_ask=["How would you warn a shop before its stock expires?",
-                              "How do you design an API with FastAPI and PostgreSQL?",
-                              "How would you test an AI feature before shop owners use it?"],
-                you_can_ask=["What will the new Pune office work on?",
-                             "How do you measure if KavroOrder orders the right amount?",
-                             "What is the hardest part of working with small shops?"],
-            )
         if "not found" in prompt.to_string():
             return SourcedBrief(name="Unknown", what_they_do=[], products=[], tech_stack=[], recent_news=[])
         return SourcedBrief(
-            name="Kavro",
+            name="Kavro (pretend)",
             what_they_do=[Fact(text="Helps small shops in India stop losing money on expired stock.", source=ABOUT)],
             products=[Fact(text="KavroShelf warns shops before items expire.", source=ABOUT),
                       Fact(text="KavroOrder reorders what sells.", source=ABOUT),
@@ -103,9 +95,9 @@ app.llm.get_model = lambda *args, **kwargs: PretendModel()
 app.llm.get_structured_model = pretend_structured_model
 app.tools.saved_or_fetch = lambda kind, key, fetch: PAGES
 
-import app.kit  # noqa: E402
+import app.report  # noqa: E402
 
-app.kit.saved_or_fetch = lambda kind, key, fetch: fetch()  # never save pretend findings
+app.report.saved_or_fetch = lambda kind, key, fetch, good: fetch()  # never save pretend findings
 
 from app.api import api  # noqa: E402
 

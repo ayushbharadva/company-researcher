@@ -1,24 +1,22 @@
 # 8. Joining the agent and the chain (step 6)
 
-Code: `app/kit.py`, `app/schemas.py` and `lessons/step6_join.py`
+Code: `app/report.py`, `app/schemas.py` and `lessons/step6_join.py`
 
 ## The flow
 
 ```
-{company, role}
+{company}
      ↓  find_facts           AGENT: searches and reads, gives findings + links it saw
      ↓  make_sourced_brief   CHAIN: findings → clean facts, each with its link
      ↓  check_sources        PYTHON: removes facts whose link is not real
-     ↓  add_questions        CHAIN: brief → interview questions
-{company, role, text, links, brief, removed, questions}
+{company, text, links, brief, removed}
 ```
 
 ```python
-company_kit = (
+company_report = (
     RunnableLambda(find_facts)
     | RunnablePassthrough.assign(brief=make_sourced_brief)
     | check_sources
-    | add_questions
 )
 ```
 
@@ -31,7 +29,7 @@ company_kit = (
 
 So the agent is just one step in the chain. The chain does not know or care that this step thinks for itself.
 
-`make_kit(company, role)` runs all of it. The lesson uses this function. The page runs the same `company_kit`, but with live steps (see [note 11](11-ui-and-streaming.md)).
+`make_report(company)` runs all of it. The lesson uses this function. The page runs the same `company_report`, but with live steps (see [note 11](11-ui-and-streaming.md)).
 
 ## Who does what
 
@@ -40,7 +38,6 @@ So the agent is just one step in the chain. The chain does not know or care that
 | Find facts | Agent | We don't know the searches in advance |
 | Make the brief | Chain | Always the same |
 | Check the links | Python | A yes or no question. Code is never fooled, and it is free |
-| Write questions | Chain | Always the same |
 
 **This is the main lesson of the project:** use an agent only where the steps are unknown. Use a chain where they are known. Use normal code where no AI is needed.
 
@@ -50,9 +47,9 @@ So the agent is just one step in the chain. The chain does not know or care that
 
 **Why check links in Python?** The model copies the links, and it could make a mistake or invent one. We know which links the tools really returned, so we compare. A fact without a real link is removed.
 
-**Why no questions when there are no facts?** Otherwise the model would write questions about a company it knows nothing about. It also saves a request.
+**What if the link is almost right?** For Stripe the model copied a long link with one wrong letter, `kushkaha` for `kushwaha`. All 7 facts from that page were removed, so "What they do" was empty. Now `real_link` looks for a page we saw with almost the same address, and uses that one. An invented link is still removed, and so is `...-2025` when we only saw `...-2026`.
 
-**Why save the findings?** This is the weak side of a chain: **if a late step fails, everything starts again.** The agent is the slow and expensive step, so `find_facts` saves its result for 7 days. If the questions fail, the next run skips the agent.
+**Why save the findings?** This is the weak side of a chain: **if a late step fails, everything starts again.** The agent is the slow and expensive step, so `find_facts` saves its result for 7 days. If the brief fails, the next run skips the agent. Findings without any link are not saved, because they would give an empty brief for 7 days.
 
 LangGraph has this built in, for every step. Here we need it for only one, so a small file is enough.
 
@@ -60,10 +57,9 @@ LangGraph has this built in, for every step. Here we need it for only one, so a 
 
 | Company | Result |
 |---|---|
-| Zerodha | A full brief, each fact with a link, and 6 questions |
-| Brindlewick (made up) | "Not found" everywhere, and no questions |
-
-One question for the role "AI Engineer" was: "How have you worked with streaming platforms like Kafka or NATS in a trading or finance project?"
+| Zerodha | A full brief, each fact with a link |
+| Stripe | 19 facts from 2 sites, 11 of them from stripe.com |
+| Brindlewick (made up) | "Not found" everywhere |
 
 **What was tested with which model:**
 
@@ -75,7 +71,7 @@ With a pretend agent we also tested a brief with one invented link and one missi
 
 ## Be careful
 
-**A real link is not proof.** We check that the agent saw the page. We do not check that the page says the same thing as the fact. Before an interview, open the links for the facts you want to use.
+**A real link is not proof.** We check that the agent saw the page. We do not check that the page says the same thing as the fact. Open the link before you use a fact.
 
 ## Good to read
 

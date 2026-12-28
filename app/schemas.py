@@ -16,17 +16,6 @@ class Brief(BaseModel):
     recent_news: list[str] = Field(description="Recent events in the text. Empty list if none")
 
 
-class Questions(BaseModel):
-    """Interview questions based on a company brief."""
-
-    they_may_ask: list[str] = Field(
-        description="3 questions the interviewer may ask for this role at this company"
-    )
-    you_can_ask: list[str] = Field(
-        description="3 good questions the candidate can ask the interviewer"
-    )
-
-
 class Fact(BaseModel):
     """One fact and where it came from."""
 

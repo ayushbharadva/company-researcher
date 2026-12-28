@@ -1,12 +1,12 @@
-"""The full flow: company and role → agent finds facts → chain makes the brief and the questions."""
+"""The full flow: company → agent finds facts → chain makes the brief → we check the links."""
 
 from langchain_core.runnables import RunnableLambda, RunnablePassthrough
 
 from app.agent import research
 from app.cache import saved_or_fetch
-from app.chains import brief_prompt, make_questions
+from app.chains import brief_prompt
 from app.llm import get_structured_model
-from app.safety import clear_messages, links_seen, same_link
+from app.safety import LINK, clear_messages, links_seen, real_link
 from app.schemas import SourcedBrief
 
 FACT_LISTS = ["what_they_do", "products", "tech_stack", "recent_news"]
@@ -21,37 +21,32 @@ def find_facts(job: dict) -> dict:
 
     def run_agent() -> dict:
         messages = research(job["company"])["messages"]
-        return {"text": messages[-1].text, "links": sorted(links_seen(messages))}
+        return {"text": messages[-1].text, "links": links_seen(messages)}
 
-    # Saved for 7 days, so trying the chain again doesn't run the agent again
-    return job | saved_or_fetch("findings", job["company"], run_agent)
+    # Saved for 7 days, so trying the chain again doesn't run the agent again.
+    # Findings without any link give an empty brief, so we don't keep those
+    return job | saved_or_fetch("findings", job["company"], run_agent, good=lambda found: LINK.search(found["text"]))
 
 
 def check_sources(job: dict) -> dict:
     """Keep only facts whose link the agent really saw. This is plain Python, so it can't be fooled."""
     brief = job["brief"]
-    kept = {name: [fact for fact in getattr(brief, name) if same_link(fact.source) in job["links"]]
+    kept = {name: [fact.model_copy(update={"source": link}) for fact in getattr(brief, name)
+                   if (link := real_link(fact.source, job["links"]))]
             for name in FACT_LISTS}
     removed = sum(len(getattr(brief, name)) - len(kept[name]) for name in FACT_LISTS)
     return job | {"brief": brief.model_copy(update=kept), "removed": removed}
 
 
-def add_questions(job: dict) -> dict:
-    """No facts means no questions. Otherwise the model would invent a company to ask about."""
-    has_facts = any(getattr(job["brief"], name) for name in FACT_LISTS)
-    return job | {"questions": make_questions.invoke(job) if has_facts else None}
-
-
 # The agent, the chain and our own functions are all joined with the same "|"
-company_kit = (
+company_report = (
     RunnableLambda(find_facts)
     | RunnablePassthrough.assign(brief=make_sourced_brief)
     | check_sources
-    | add_questions
 )
 
 
-def make_kit(company: str, role: str) -> dict:
+def make_report(company: str) -> dict:
     """Run everything and wait for the result. The page uses app/api.py, which shows live steps."""
     with clear_messages():
-        return company_kit.invoke({"company": company, "role": role})
+        return company_report.invoke({"company": company})

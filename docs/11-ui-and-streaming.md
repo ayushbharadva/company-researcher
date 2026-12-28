@@ -13,7 +13,7 @@ Browser            Next.js             FastAPI             LangChain
 0.0s  Researching the company   ←────────────────────  step starts
 0.8s  Searching Kavro company   ←────────────────────  tool starts
 4.1s  Writing the brief         ←────────────────────  step starts
-6.5s  the brief and questions   ←────────────────────  finished
+6.5s  the checked brief         ←────────────────────  finished
 ```
 
 These times are from our pretend model. A real run is slower.
@@ -42,10 +42,10 @@ One JSON object per line. This format is called NDJSON:
 ```
 {"type": "stage", "text": "Researching the company"}
 {"type": "tool", "text": "Searching", "detail": "Kavro company"}
-{"type": "kit", "brief": {...}, "questions": {...}, "chat_id": "..."}
+{"type": "report", "brief": {...}, "removed": 0, "chat_id": "..."}
 ```
 
-The API has two addresses: `/kit` for the research and `/chat` for a question. A problem is also a line: `{"type": "error", "text": "..."}`.
+The API has two addresses: `/report` for the research and `/chat` for a question. A problem is also a line: `{"type": "error", "text": "..."}`.
 
 In the browser, `web/lib/api.ts` reads the lines. A piece can stop in the middle of a line, so it keeps the unfinished part until the rest arrives.
 
@@ -72,17 +72,17 @@ In the browser, `web/lib/api.ts` reads the lines. A piece can stop in the middle
 
 | Type this | What you see |
 |---|---|
-| Any company | The full result. One fact is left out, because its link is invented |
+| Any company | Always the same made-up company, "Kavro (pretend)". One fact is left out, because its link is invented |
 | `limit` | The message for the daily limit |
 | `unknown` | "Nothing found" |
 | `table` in a question | An answer with a table |
 
 ## The design
 
-The idea: a printed brief that somebody marked up with highlighters.
+The idea: a printed brief that somebody marked up with a highlighter.
 
-- **Choose a site, and everything it says is marked in yellow.** Example: choose `zerodha.com`, and 7 of 15 facts light up. So you see at once how much you know from the company itself, and how much from others.
-- Pink marks what they may ask you. Green marks what you can ask them.
+- **Choose a site, and everything it says is marked in yellow.** Example: choose `stripe.com`, and 11 of 19 facts light up. So you see at once how much you know from the company itself, and how much from others.
+- The page asks for one thing: "Tell me about ...". Six company names are ready to click, so nobody has to think of one. The list is `COMPANIES` in `web/app/page.tsx`.
 - Your chat questions are added to the same document, under "You asked".
 - Two fonts: Zilla Slab for the document, Schibsted Grotesk for buttons and labels.
 - All colours and sizes are in `web/app/globals.css`. There is no design library.
@@ -99,7 +99,7 @@ The idea: a printed brief that somebody marked up with highlighters.
 
 ### A complete real run
 
-"Zerodha, AI Engineer", with `gpt-oss-120b`:
+Zerodha, with `gpt-oss-120b`:
 
 ```
 Searching  Zerodha company what they do

@@ -2,7 +2,7 @@
 
 Notes in simple words. They explain what each part does, why we built it this way, and what we learned.
 
-**What it does:** you type a company and a role in the browser. An agent researches the company on the web, and a chain turns its findings into a brief with links and interview questions. You see each step live, and then you can ask follow-up questions in a chat.
+**What it does:** you type a company in the browser, or choose one of the suggested names. An agent researches it on the web, and a chain turns its findings into a brief with a link for each fact. You see each step live, and then you can ask follow-up questions in a chat.
 
 ## Read in this order
 

@@ -1,7 +1,7 @@
 [project]
 name = "company-researcher"
 version = "0.1.0"
-description = "Researches a company and builds an interview brief, to learn LangChain"
+description = "Researches a company and builds a brief with sources, to learn LangChain"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.168.5",

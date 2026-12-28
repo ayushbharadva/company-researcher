@@ -1,19 +1,19 @@
 # Company Researcher: plan
 
-Type a company and a role. Get a short interview brief with sources, then ask follow-up questions.
+Type a company. Get a short brief with sources, then ask follow-up questions.
 
 **Goal:** understand LangChain, both the **chain** and the **agent**. Small, but complete and with a UI.
 
 ## How it works
 
 ```
-You: "Zerodha, AI Engineer"
+You: "Zerodha"
         ↓
 AGENT (the model decides)
 picks searches → opens useful pages → stops when it knows enough
         ↓  findings + links
 CHAIN (same steps every time)
-findings → brief card → interview questions
+findings → brief → check the links
         ↓
 You: "Who are their competitors?"
         ↓
@@ -22,16 +22,15 @@ AGENT answers, and remembers which company you mean
 
 **Why an agent for research:** each company is different. For one the useful page is a tech blog, for another it is a news story. Nobody can list the searches in advance.
 
-**Why a chain for the brief:** turning findings into a brief is the same two steps every time.
+**Why a chain for the brief:** turning findings into a brief is the same every time.
 
 **Why not LangGraph:** there are no branches of our own, no long waits, and starting again is cheap.
 
 ## What is on the screen
 
-- A form: company and role
+- One field for the company, and six names to click
 - Live steps: "Searching: Zerodha tech stack", "Reading: zerodha.tech"
 - The brief: what they do, products, tech stack, recent news, each with a link to its source
-- Questions they may ask you, and questions you can ask them
 - A chat for follow-up questions
 
 ## Steps
@@ -41,7 +40,7 @@ One new idea per step. For each: explain it → write it → run it → update `
 - [x] **0. Setup:** folders and packages
 - [x] **1. One model call:** ask Groq a question through LangChain. *Learn: models, messages, prompts*
 - [x] **2. Clean data:** a pasted "About us" text becomes a `Brief`. *Learn: structured output*
-- [x] **3. Chain:** text → brief → questions. *Learn: joining steps with `|`*
+- [x] **3. Chain:** text → brief → summary. *Learn: joining steps with `|`*
 - [x] **4. Tools:** `search_web` and `read_page`. *Learn: how a model asks for a tool*
 - [x] **5. Agent:** it researches a company by itself. *Learn: `create_agent`*
 - [x] **6. Join them:** the agent's findings go into the chain. *Learn: when to use which*

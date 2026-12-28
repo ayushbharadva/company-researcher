@@ -1,24 +1,24 @@
 # Company Researcher
 
-Type a company and a role, and get a short interview brief with sources. Then ask follow-up questions.
+Type a company, and get a short brief with a source for every fact. Then ask follow-up questions.
 
 I built it step by step to learn **LangChain**: one agent and one chain, each where it fits. The steps are in [PLAN.md](PLAN.md), and simple notes about every part are in [docs/](docs/README.md).
 
-![A brief about Zerodha. The site zerodha.com is chosen, so every fact from it is marked in yellow](screenshot.jpg)
+![A brief about Stripe. The site stripe.com is chosen, so every fact from it is marked in yellow](screenshot.jpg)
 
 ## How it works
 
 ```mermaid
 flowchart TD
-    you[Company and role] --> agent
+    you[Company] --> agent
     subgraph agent [Agent: the AI decides]
         search[Search the web] --> read[Read useful pages] --> search
     end
     agent -->|findings and links| brief
     subgraph chain [Chain: always the same steps]
-        brief[Make the brief] --> check[Remove facts without a real source] --> questions[Write interview questions]
+        brief[Make the brief] --> check[Remove facts without a real source]
     end
-    questions --> chat[Chat for follow-up questions]
+    check --> chat[Chat for follow-up questions]
 ```
 
 - **Why an agent for the research?** Every company is different. For one the useful page is a tech blog, for another a news story. Nobody can list the searches in advance.
@@ -32,7 +32,7 @@ flowchart TD
 - Treats the text of web pages as information, never as orders. This makes tricks on web pages harder, but not impossible.
 - Limits the searches, and saves results for 7 days, so the free plans are enough.
 
-A real link does not prove a fact. Open the source before you use it in an interview.
+A real link does not prove a fact. Open the source before you use a fact.
 
 ## Try it for free
 
@@ -58,7 +58,7 @@ Get free keys from [Groq](https://console.groq.com) (the AI) and [Tavily](https:
 uv run --env-file .env uvicorn app.api:api --port 8001
 ```
 
-One company takes about a minute and up to about 11 of the 100 free Groq requests a day.
+One company takes a minute or two and up to about 12 of the 100 free Groq requests a day.
 
 ## The code
 
@@ -67,7 +67,7 @@ One company takes about a minute and up to about 11 of the 100 free Groq request
 | `app/agent.py` | The research agent and its limits |
 | `app/tools.py` | Its two tools: search the web, read a page |
 | `app/chains.py`, `app/schemas.py` | The prompts, and the shape of the brief |
-| `app/kit.py` | Joins the agent and the chain |
+| `app/report.py` | Joins the agent and the chain |
 | `app/chat.py` | The chat, with memory |
 | `app/safety.py` | Source checks, protection against tricks, clear errors |
 | `app/api.py`, `web/` | The API with live steps, and the page |
